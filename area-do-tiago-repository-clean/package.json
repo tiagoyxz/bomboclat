@@ -1,0 +1,15 @@
+{
+  "name": "area-do-tiago",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema pessoal de produtividade, foco, objetivos e finanças.",
+  "scripts": {
+    "start": "npx serve . -l 8080",
+    "dev": "npx live-server --port=8080 --no-browser",
+    "check": "node --check assets/js/app.js"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.4"
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Área do Tiago</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <meta name="theme-color" content="#6f5cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Área do Tiago">
+  <meta name="description" content="Sistema pessoal de produtividade, foco, objetivos e finanças.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="profile">
+      <div class="avatar">T</div>
+      <div>
+        <strong>Área do Tiago</strong>
+        <span>Centro pessoal</span>
+      </div>
+    </div>
+
+    <nav id="mainNav"></nav>
+
+    <button class="nav-item sidebar-settings" data-page="settings">
+      <span class="nav-icon" data-icon="settings"></span>
+      <span>Definições</span>
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-wrap">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+          <span class="nav-icon" data-icon="menu"></span>
+        </button>
+        <div>
+          <h1 id="pageTitle">Olá, Tiago</h1>
+          <p id="pageSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="search-trigger" id="globalSearchButton" title="Pesquisa global">
+          <span class="nav-icon" data-icon="search"></span>
+          <span>Pesquisar</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button class="icon-button" id="quietButton" title="Silenciar notificações">
+          <span class="nav-icon" data-icon="moon"></span>
+        </button>
+        <button class="primary-button" id="quickAdd">
+          <span class="nav-icon" data-icon="plus"></span>
+          Adicionar
+        </button>
+      </div>
+    </header>
+
+    <section id="pageContent" class="page-content"></section>
+  </main>
+</div>
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<nav class="mobile-bottom-nav" id="mobileBottomNav"></nav>
+<button class="mobile-fab" id="mobileFab" aria-label="Adicionar"><span class="nav-icon" data-icon="plus"></span></button>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script src="assets/js/app.js" defer></script>
+
+<script>
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+    });
+  }
+</script>
+
+</body>
+</html>
